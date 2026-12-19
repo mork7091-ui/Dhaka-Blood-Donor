@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhaka Blood Donor — ঢাকা ব্লাড ডোনার</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --primary-soft: #fef2f2;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --whatsapp: #16a34a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-call {
+      background: #0f172a;
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-call:hover {
+      background: #1e293b;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+    }
+
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 16px 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .filter-card {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .donor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 680px) {
+      .donor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .donor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .donor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .donor-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .donor-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .blood-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #fecaca;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 4px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .status-available {
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .register-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .msg-box {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">B+</span>
+        <span>Dhaka Blood Donor</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#register-section" class="btn btn-primary">ডোনার হন</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>ঢাকায় জরুরি রক্তের ডোনার খুঁজুন</h1>
+      <p>মহাখালী, মিরপুর, ফার্মগেট ও আশপাশের এলাকার রক্তদাতাদের তালিকা দেখুন এবং সরাসরি কল বা হোয়াটসঅ্যাপে যোগাযোগ করুন।</p>
+    </section>
+
+    <section class="filter-card" aria-label="ডোনার ফিল্টার">
+      <div class="field">
+        <label for="filter-blood">ব্লাড গ্রুপ</label>
+        <select id="filter-blood">
+          <option value="all">সব ব্লাড গ্রুপ</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filter-area">ঢাকার এলাকা</label>
+        <select id="filter-area">
+          <option value="all">সব এলাকা</option>
+          <option value="মহাখালী">মহাখালী</option>
+          <option value="মিরপুর">মিরপুর</option>
+          <option value="ফার্মগেট">ফার্মগেট</option>
+          <option value="বনানী">বনানী</option>
+          <option value="গুলশান">গুলশান</option>
+          <option value="ধানমন্ডি">ধানমন্ডি</option>
+          <option value="উত্তরা">উত্তরা</option>
+          <option value="মোহাম্মদপুর">মোহাম্মদপুর</option>
+          <option value="তেজগাঁও">তেজগাঁও</option>
+          <option value="যাত্রাবাড়ী">যাত্রাবাড়ী</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search-input">নাম বা এলাকা দিয়ে খুঁজুন</label>
+        <input type="text" id="search-input" placeholder="যেমন: মহাখালী, মিরপুর, ফার্মগেট..." />
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 class="section-title">ডোনার তালিকা</h2>
+      <span class="count-pill" id="donor-count">০ জন ডোনার</span>
+    </div>
+
+    <section class="donor-grid" id="donor-list"></section>
+
+    <section class="register-card" id="register-section">
+      <h2 class="section-title">নতুন ডোনার হিসেবে যুক্ত হোন</h2>
+      <p class="donor-meta">আপনার তথ্য দিলে প্রয়োজনের সময় ঢাকার মানুষ সরাসরি আপনার সাথে যোগাযোগ করতে পারবে।</p>
+
+      <form id="donor-form" class="form-grid">
+        <div class="field">
+          <label for="donor-name">আপনার নাম *</label>
+          <input type="text" id="donor-name" required placeholder="যেমন: তানভীর আহমেদ" />
+        </div>
+
+        <div class="field">
+          <label for="donor-blood">ব্লাড গ্রুপ *</label>
+          <select id="donor-blood" required>
+            <option value="">সিলেক্ট করুন</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="donor-area">এলাকা *</label>
+          <select id="donor-area" required>
+            <option value="">এলাকা সিলেক্ট করুন</option>
+            <option value="মহাখালী">মহাখালী</option>
+            <option value="মিরপুর">মিরপুর</option>
+            <option value="ফার্মগেট">ফার্মগেট</option>
+            <option value="বনানী">বনানী</option>
+            <option value="গুলশান">গুলশান</option>
+            <option value="ধানমন্ডি">ধানমন্ডি</option>
+            <option value="উত্তরা">উত্তরা</option>
+            <option value="মোহাম্মদপুর">মোহাম্মদপুর</option>
+            <option value="তেজগাঁও">তেজগাঁও</option>
+            <option value="যাত্রাবাড়ী">যাত্রাবাড়ী</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="donor-phone">মোবাইল নম্বর (কল ও হোয়াটসঅ্যাপ) *</label>
+          <input type="tel" id="donor-phone" required placeholder="017XXXXXXXX" />
+        </div>
+
+        <div class="field form-full">
+          <label for="donor-last">সর্বশেষ কবে রক্ত দিয়েছেন?</label>
+          <input type="text" id="donor-last" placeholder="যেমন: ৪ মাস আগে বা এখনো দিইনি" />
+        </div>
+
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary">তালিকায় যুক্ত করুন</button>
+          <div class="msg-box" id="form-msg"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const sampleDonors = [
+      { name: 'রাকিবুল হাসান', bloodGroup: 'O+', area: 'মহাখালী', phone: '01711000001', lastDonation: '৫ মাস আগে' },
+      { name: 'নাজমুল ইসলাম', bloodGroup: 'B+', area: 'মিরপুর', phone: '01811000002', lastDonation: '৪ মাস আগে' },
+      { name: 'সাদিয়া আফরিন', bloodGroup: 'A+', area: 'ফার্মগেট', phone: '01911000003', lastDonation: 'কখনো দেননি' },
+      { name: 'মেহেদী হাসান', bloodGroup: 'AB+', area: 'মহাখালী', phone: '01611000004', lastDonation: '৬ মাস আগে' }
+    ];
+
+    let allDonors = [];
+
+    const filterBlood = document.getElementById('filter-blood');
+    const filterArea = document.getElementById('filter-area');
+    const searchInput = document.getElementById('search-input');
+    const donorListEl = document.getElementById('donor-list');
+    const donorCountEl = document.getElementById('donor-count');
+    const donorForm = document.getElementById('donor-form');
+    const formMsg = document.getElementById('form-msg');
+
+    function formatPhoneForWA(phone) {
+      const cleaned = phone.replace(/\D/g, '');
+      if (cleaned.startsWith('88')) return cleaned;
+      if (cleaned.startsWith('0')) return '88' + cleaned;
+      return '880' + cleaned;
+    }
+
+    function renderDonors() {
+      const bg = filterBlood.value;
+      const area = filterArea.value;
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = allDonors.filter(d => {
+        const matchBg = bg === 'all' || d.bloodGroup === bg;
+        const matchArea = area === 'all' || d.area === area;
+        const matchText =
+          !q ||
+          d.name.toLowerCase().includes(q) ||
+          d.area.toLowerCase().includes(q) ||
+          d.bloodGroup.toLowerCase().includes(q);
+        return matchBg && matchArea && matchText;
+      });
+
+      donorCountEl.textContent = `${filtered.length} জন ডোনার`;
+
+      if (filtered.length === 0) {
+        donorListEl.innerHTML = `<div class="empty-state">এই ফিল্টারে কোনো ডোনার পাওয়া যায়নি। নিচে ফর্ম থেকে নতুন ডোনার যুক্ত করতে পারেন।</div>`;
+        return;
+      }
+
+      donorListEl.innerHTML = filtered.map(d => {
+        const waNumber = formatPhoneForWA(d.phone);
+        const waText = encodeURIComponent(`আসসালামু আলাইকুম ${d.name}, Dhaka Blood Donor থেকে বলছি। আপনার ${d.area} এলাকায় (${d.bloodGroup}) রক্তের প্রয়োজন ছিল।`);
+        return `
+          <article class="donor-card">
+            <div>
+              <div class="donor-top">
+                <div>
+                  <div class="donor-name">${d.name}</div>
+                  <div class="donor-meta">এলাকা: ${d.area} • ফোন: ${d.phone}</div>
+                </div>
+                <span class="blood-tag">${d.bloodGroup}</span>
+              </div>
+              <div class="status-row">
+                <span>সর্বশেষ দান: ${d.lastDonation || 'উল্লেখ নেই'}</span>
+                <span class="status-available">রক্ত দিতে প্রস্তুত</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="tel:${d.phone}" class="btn btn-call">কল করুন</a>
+              <a href="https://wa.me/${waNumber}?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa">হোয়াটসঅ্যাপ</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadDonors() {
+      try {
+        const res = await fetch('/api/donors');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            allDonors = data;
+            renderDonors();
+            return;
+          }
+        }
+      } catch (e) {
+        // লোকাল বা ব্যাকএন্ড অফলাইন থাকলে নিচের ফলব্যাক ব্যবহার হবে
+      }
+
+      const localSaved = JSON.parse(localStorage.getItem('dhaka_blood_donors') || 'null');
+      allDonors = Array.isArray(localSaved) && localSaved.length > 0 ? localSaved : sampleDonors;
+      renderDonors();
+    }
+
+    donorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formMsg.textContent = '';
+
+      const payload = {
+        name: document.getElementById('donor-name').value.trim(),
+        bloodGroup: document.getElementById('donor-blood').value,
+        area: document.getElementById('donor-area').value,
+        phone: document.getElementById('donor-phone').value.trim(),
+        lastDonation: document.getElementById('donor-last').value.trim() || 'কখনো দেননি'
+      };
+
+      try {
+        const res = await fetch('/api/donors', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const created = await res.json();
+          allDonors.unshift(created);
+          localStorage.setItem('dhaka_blood_donors', JSON.stringify(allDonors));
+          donorForm.reset();
+          formMsg.textContent = 'ধন্যবাদ! আপনার তথ্য ডোনার তালিকায় যুক্ত হয়েছে।';
+          renderDonors();
+          return;
+        }
+      } catch (err) {
+        // ব্যাকএন্ড না থাকলে লোকালি সংরক্ষণ হবে
+      }
+
+      allDonors.unshift(payload);
+      localStorage.setItem('dhaka_blood_donors', JSON.stringify(allDonors));
+      donorForm.reset();
+      formMsg.textContent = 'ধন্যবাদ! আপনার তথ্য যুক্ত হয়েছে।';
+      renderDonors();
+    });
+
+    filterBlood.addEventListener('change', renderDonors);
+    filterArea.addEventListener('change', renderDonors);
+    searchInput.addEventListener('input', renderDonors);
+
+    loadDonors();
+  </script>
+</body>
+</html>
